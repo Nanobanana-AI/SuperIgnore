@@ -89,6 +89,10 @@ The core features (Account-wide ignore, chat filtering, auto-decline) work perfe
 
 ## 📝 Changelog (更新日志)
 
+## 🌟 v1.8.6 - (2026.12.04)
+
+* **English:** Updated for WoW 12.1.7 and fixed minor filter/exemption logic bugs.
+* **中文:** 适配魔兽世界 12.1.7 版本，并修复部分过滤开关与豁免逻辑的小问题。
 
 ## 🌟 v1.8.5 - (2026.10.26)
 
