@@ -68,7 +68,6 @@ local L = {
 	
     
     STATS_TEXT = "Stats: %d Players blocked, %d Keywords blocked",
-    ABOUT_TITLE = "SuperIgnore",
 	ABOUT_TITLE = "SuperIgnore",
     ABOUT_AUTHOR = "Author: okqiyi",
     ABOUT_VERSION_TEXT = "Version: v%s",
@@ -76,7 +75,7 @@ local L = {
 	
 	-- 新增 优化
     ABOUT_UPDATE_NEW = "- New: Full support for syncing both new and old MeetingStone blocklists.",
-    ABOUT_UPDATE_OPT = "- Opt: Support for 12.15 & core interception logic.",
+    ABOUT_UPDATE_OPT = "- Opt: Support for 12.1.7 & core interception logic.",
 	
 	
     ABOUT_FOOTER = "Feedback and bug reports are welcome on CurseForge!",
@@ -196,14 +195,13 @@ if locale == "zhCN" then
     
     L.STATS_TEXT = "当前统计：已拦截玩家 %d 名，屏蔽关键词 %d 个"
     L.ABOUT_TITLE = "SuperIgnore (超级黑名单)"
-	L.ABOUT_TITLE = "SuperIgnore (超级黑名单)"
     L.ABOUT_AUTHOR = "作者: okqiyi"
     L.ABOUT_VERSION_TEXT = "版本: v%s"
     L.ABOUT_UPDATE_TITLE = "【核心更新】"
 	
 	
     L.ABOUT_UPDATE_NEW = "- 新增：完美兼容新旧两版网易集合石的黑名单同步。"
-    L.ABOUT_UPDATE_OPT = "- 优化：支持 12.15 及底层拦截逻辑。"
+    L.ABOUT_UPDATE_OPT = "- 优化：支持 12.1.7 及底层拦截逻辑。"
 	
 	
     L.ABOUT_FOOTER = "如果遇到 Bug 或有功能建议，欢迎前往 NGA 原创插件区反馈！"
@@ -313,14 +311,13 @@ elseif locale == "zhTW" then
     
     L.STATS_TEXT = "當前統計：已攔截玩家 %d 名，封鎖關鍵字 %d 個"
     L.ABOUT_TITLE = "SuperIgnore (超級黑名單)"
-	L.ABOUT_TITLE = "SuperIgnore (超級黑名單)"
-    L.ABOUT_AUTHOR = "作者: okqiyi"
+	L.ABOUT_AUTHOR = "作者: okqiyi"
     L.ABOUT_VERSION_TEXT = "版本: v%s"
     L.ABOUT_UPDATE_TITLE = "【核心更新】"
 	
 	
     L.ABOUT_UPDATE_NEW = "- 新增：完美相容新舊兩版網易集合石的黑名單同步。"
-    L.ABOUT_UPDATE_OPT = "- 優化：支援 12.15 及底層攔截邏輯。"
+    L.ABOUT_UPDATE_OPT = "- 優化：支援 12.1.7 及底層攔截邏輯。"
 	
 	
     L.ABOUT_FOOTER = "如果遇到 Bug 或有功能建議，歡迎前往 CurseForge 反饋！"
@@ -438,7 +435,7 @@ elseif locale == "koKR" then
 	-- 新增 优化
 	
     L.ABOUT_UPDATE_NEW = "- 추가: 신/구버전 MeetingStone 차단 목록 동기화 완벽 지원."
-    L.ABOUT_UPDATE_OPT = "- 최적화: 12.15 버전 지원 및 기본 차단 로직 개선."
+    L.ABOUT_UPDATE_OPT = "- 최적화: 12.1.7 버전 지원 및 기본 차단 로직 개선."
 	
 	
     L.ABOUT_FOOTER = "피드백과 버그 제보는 언제든 CurseForge에서 환영합니다!"
@@ -583,7 +580,7 @@ local function ChatFilter(self, event, msg, author, ...)
     end
 
     -- 【优化】：拦截 DND/AFK
-    if SuperIgnoreDB["__CONFIG_FILTER_DND_PLAYER__"] ~= false and not isExempted then
+    if SuperIgnoreDB["__CONFIG_FILTER_DND__"] ~= false and not isExempted then
         if event ~= "CHAT_MSG_CHANNEL" then
             if UnitIsAFK(cleanAuthor) or UnitIsDND(cleanAuthor) then
                 return true
@@ -767,7 +764,7 @@ local function FilterSystemSpam(self, event, msg, ...)
             local timeDiff = now - sysCache[msg]
             if timeDiff < 5 then
                 if timeDiff > 0.2 then 
-                    if event == "CHAT_MSG_WHISPER" then CloseEmptyWhisperTab(author) end
+                    
                     return true 
                 end
             end
@@ -822,7 +819,7 @@ local tempLFGLeaders = {}
 
 -- 监听玩家主动申请集合石的动作，给该团长发放 5 分钟临时通行证
 hooksecurefunc(C_LFGList, "ApplyToGroup", function(searchResultID)
-    if SuperIgnoreDB and SuperIgnoreDB["__CONFIG_FILTER_LONEWOLF__"] then
+    if SessionLoneWolf then
         local info = C_LFGList.GetSearchResultInfo(searchResultID)
         if info and info.leaderName then
             local cleanName = Ambiguate(info.leaderName, "none")
@@ -935,7 +932,7 @@ frame:SetScript("OnEvent", function(self, event, sender, ...)
                                 if SuperIgnoreDB[cleanName] or SuperIgnoreDB[fullName] then
                                     -- 底层静默拒绝
                                     C_LFGList.DeclineApplicant(applicantID)
-                                    muteLFGTime = now -- 再次上锁，触发 1 秒静默期
+                                    
                                     
                                     -- 防刷屏提示逻辑 (90秒)
                                     if not SuperIgnoreDB["__CONFIG_SILENT_BLOCK__"] then
